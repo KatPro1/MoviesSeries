@@ -1,0 +1,71 @@
+:root {
+  --accent: #6c5ce7;
+  --accent-2: #00d1c1;
+}
+html[data-bs-theme="dark"] body { background:#0f1115; color:#e6e6e6; }
+.navbar { background:#0b0d12; }
+.brand-gradient {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.poster { aspect-ratio: 2 / 3; object-fit: cover; width: 100%; border-radius:.5rem; }
+.truncate-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.card { border:1px solid rgba(255,255,255,.06); }
+.card:hover { transform: translateY(-2px); transition: .15s ease; }
+.badge-platform { text-transform:none; font-weight:600; }
+.bg-panel { background:#141824; border:1px solid rgba(255,255,255,.06); border-radius:.75rem; }
+.footer { border-top:1px solid rgba(255,255,255,.08); }
+/* Fixed-height, responsive carousel */
+.hero-carousel {
+  height: clamp(260px, 45vh, 560px);      /* reserves space */
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+.hero-carousel .carousel-item {
+  height: 100%;
+  position: relative;
+  background: #0f1115;                    /* fallback bg if no image */
+}
+.hero-carousel .carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                       /* no letterboxing */
+  display: block;
+}
+.hero-carousel .slide-content {            /* for slides without an image */
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(108,92,231,.35), transparent),
+    linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.65));
+}
+.hero-gradient::after {                    /* overlay for readability */
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55));
+  pointer-events: none;
+}
+.carousel-img { opacity: 0; transition: opacity .25s ease; }
+.carousel-img[src] { opacity: 1; }
+/* Portal carousel slides */
+.hero-carousel { height: clamp(260px, 45vh, 560px); border-radius: 1rem; overflow: hidden; position: relative; }
+.hero-carousel .carousel-item { height: 100%; position: relative; background:#0f1115; }
+.hero-carousel .slide-bg { position:absolute; inset:0; background-position:center; background-size:cover; filter: brightness(.75); }
+.hero-carousel .slide-overlay { position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.65)); }
+.hero-carousel .slide-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem 1rem 1.25rem; }
+@media (min-width: 992px) { .hero-carousel .slide-content { padding: 1.5rem 1.5rem 1.75rem; } }
+
+/* Mini previews inside slides */
+.mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+@media (min-width: 768px){ .mini-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.mini-card { background: rgba(20,24,36,.7); border:1px solid rgba(255,255,255,.08); border-radius:.5rem; overflow: hidden; }
+.mini-card img { width:100%; aspect-ratio: 2/3; object-fit: cover; display:block; }
+.mini-card .mini-title { font-size:.8rem; padding:.35rem .4rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.slide-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.5rem; }
+.star-btn { color: #ffd166; text-decoration: none !important; }
+.star-btn:hover { opacity: .9; }
+
