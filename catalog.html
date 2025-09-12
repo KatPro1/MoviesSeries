@@ -1,17 +1,16 @@
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>StreamScout</title>
+  <title>StreamScout – Catalog</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/css/styles.css" rel="stylesheet">
 </head>
-
-<body>
+<body data-page="catalog">
   <div id="app-navbar"></div>
+
   <main class="py-4">
     <div class="container">
       <!-- Filters -->
@@ -25,33 +24,29 @@
               <option value="series">Series</option>
             </select>
           </div>
-          <!-- Genres dropdown with checkboxes -->
+
+          <!-- Genres dropdown (checkboxes) -->
           <div class="col-6 col-md-2">
             <label class="form-label">Genres</label>
             <div class="dropdown w-100">
-              <button id="genreDd" class="form-select form-select-sm" type="button"
-                data-bs-toggle="dropdown" data-bs-auto-close="outside">
+              <button id="genreDd" class="form-select form-select-sm" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
                 Genres (All)
               </button>
               <div class="dropdown-menu p-2 w-100" style="max-height: 240px; overflow:auto;">
-                <!-- checkboxes -->
-                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Action"
-                    id="g-Action"><label class="form-check-label" for="g-Action">Action</label></div>
-                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Drama"
-                    id="g-Drama"><label class="form-check-label" for="g-Drama">Drama</label></div>
-                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Comedy"
-                    id="g-Comedy"><label class="form-check-label" for="g-Comedy">Comedy</label></div>
-                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Sci-Fi"
-                    id="g-SciFi"><label class="form-check-label" for="g-SciFi">Sci-Fi</label></div>
-                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Documentary"
-                    id="g-Documentary"><label class="form-check-label" for="g-Documentary">Documentary</label></div>
+                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Action"       id="g-Action"><label class="form-check-label" for="g-Action">Action</label></div>
+                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Drama"        id="g-Drama"><label class="form-check-label" for="g-Drama">Drama</label></div>
+                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Comedy"       id="g-Comedy"><label class="form-check-label" for="g-Comedy">Comedy</label></div>
+                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Sci-Fi"       id="g-SciFi"><label class="form-check-label" for="g-SciFi">Sci-Fi</label></div>
+                <div class="form-check"><input class="form-check-input genre-opt" type="checkbox" value="Documentary"  id="g-Documentary"><label class="form-check-label" for="g-Documentary">Documentary</label></div>
                 <hr class="dropdown-divider">
                 <div class="d-flex gap-2">
                   <button id="genreClear" class="btn btn-sm btn-secondary" type="button">Clear</button>
+                  <button id="genreApply" class="btn btn-sm btn-primary ms-auto" type="button">Apply</button>
                 </div>
               </div>
             </div>
           </div>
+
           <div class="col-6 col-md-2">
             <label class="form-label">Year</label>
             <select id="yearSel" class="form-select form-select-sm">
@@ -63,6 +58,7 @@
               <option>2021</option>
             </select>
           </div>
+
           <div class="col-6 col-md-2">
             <label class="form-label">Rating</label>
             <select id="ratingSel" class="form-select form-select-sm">
@@ -72,42 +68,39 @@
               <option value="7">≥ 7</option>
             </select>
           </div>
-          <!-- Services dropdown with checkboxes -->
+
+          <!-- Services dropdown (checkboxes) -->
           <div class="col-6 col-md-2">
             <label class="form-label">Services</label>
             <div class="dropdown w-100">
-              <button id="svcDd" class="form-select form-select-sm" type="button"
-                data-bs-toggle="dropdown" data-bs-auto-close="outside">
+              <button id="svcDd" class="form-select form-select-sm" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
                 Services (All)
               </button>
               <div class="dropdown-menu p-2 w-100" style="max-height: 260px; overflow:auto;">
-                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Netflix"
-                    id="s-Netflix"><label class="form-check-label" for="s-Netflix">Netflix</label></div>
-                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Prime Video"
-                    id="s-PrimeVideo"><label class="form-check-label" for="s-PrimeVideo">Prime Video</label></div>
-                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Disney+"
-                    id="s-Disney"><label class="form-check-label" for="s-Disney">Disney+</label></div>
-                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Apple TV+"
-                    id="s-Apple"><label class="form-check-label" for="s-Apple">Apple TV+</label></div>
-                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Paramount+"
-                    id="s-Paramount"><label class="form-check-label" for="s-Paramount">Paramount+</label></div>
-                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="WOW"
-                    id="s-WOW"><label class="form-check-label" for="s-WOW">WOW</label></div>
-                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Joyn"
-                    id="s-Joyn"><label class="form-check-label" for="s-Joyn">Joyn</label></div>
+                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Netflix"     id="s-Netflix"><label class="form-check-label" for="s-Netflix">Netflix</label></div>
+                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Prime Video" id="s-PrimeVideo"><label class="form-check-label" for="s-PrimeVideo">Prime Video</label></div>
+                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Disney+"     id="s-Disney"><label class="form-check-label" for="s-Disney">Disney+</label></div>
+                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Apple TV+"   id="s-Apple"><label class="form-check-label" for="s-Apple">Apple TV+</label></div>
+                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Paramount+"  id="s-Paramount"><label class="form-check-label" for="s-Paramount">Paramount+</label></div>
+                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="WOW"         id="s-WOW"><label class="form-check-label" for="s-WOW">WOW</label></div>
+                <div class="form-check"><input class="form-check-input svc-opt" type="checkbox" value="Joyn"        id="s-Joyn"><label class="form-check-label" for="s-Joyn">Joyn</label></div>
                 <hr class="dropdown-divider">
                 <div class="d-flex gap-2">
                   <button id="svcClear" class="btn btn-sm btn-secondary" type="button">Clear</button>
+                  <button id="svcApply" class="btn btn-sm btn-primary ms-auto" type="button">Apply</button>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-12 col-md-2 d-grid mt-2 mt-md-0">
-            <button class="btn btn-primary btn-sm" onclick="applyFilters()">Apply</button>
+
+          <!-- External Apply button (optional, kept for UX) -->
+          <div class="col-12 col-md-1 d-grid mt-2 mt-md-0">
+            <button id="filterApply" class="btn btn-primary btn-sm" type="button">Apply</button>
           </div>
         </div>
       </div>
 
+      <!-- Top bar -->
       <div class="d-flex justify-content-between align-items-center mb-2">
         <div class="small text-secondary">
           <span id="resultCount">0</span> results
@@ -125,13 +118,13 @@
       <!-- Grid -->
       <div id="grid" class="row g-3"></div>
 
-      <!-- Empty state (hidden by default) -->
+      <!-- Empty state -->
       <div id="emptyState" class="text-center text-secondary py-5 d-none">
         <i class="bi bi-search fs-1 d-block mb-2"></i>
         <p class="mb-0">No results match your filters.</p>
       </div>
 
-      <!-- Pagination (dynamic) -->
+      <!-- Pagination -->
       <nav class="mt-3">
         <ul id="pager" class="pagination pagination-sm justify-content-center"></ul>
       </nav>
@@ -139,10 +132,8 @@
   </main>
 
   <div id="app-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/catalog.js"></script>
-</body>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
 </html>

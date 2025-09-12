@@ -1,3 +1,4 @@
+// assets/js/ui/toast.js
 export function toast(msg){
   const el = document.getElementById('liveToast');
   if(!el){ alert(msg); return; }

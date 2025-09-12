@@ -8,127 +8,84 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/css/styles.css" rel="stylesheet">
 </head>
-<body>
-  <!-- Navbar injected by ui.js -->
+<body data-page="home">
+  <!-- Navbar injected by shell.js -->
   <div id="app-navbar"></div>
 
-<header class="py-3 border-bottom border-secondary-subtle">
-  <div class="container">
-    <div id="hero" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="6000">
-      <div class="carousel-inner rounded-4 overflow-hidden shadow">
+  <header class="py-3 border-bottom border-secondary-subtle">
+    <div class="container">
+      <div id="hero" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="6000">
+        <div class="carousel-inner rounded-4 overflow-hidden shadow">
 
-        <!-- Slide 1: Catalog preview -->
-        <div class="carousel-item active">
-          <div class="slide-bg"></div>
-          <div class="slide-overlay"></div>
-          <div class="slide-content">
-            <div class="slide-head">
-              <div>
-                <h5 class="fw-bold mb-0">Catalog</h5>
-                <div class="text-secondary small">Top picks across all platforms</div>
+          <!-- Slide 1: Catalog preview -->
+          <div class="carousel-item active">
+            <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1513107016379-527fb3ff6c9a?q=80&w=1600&auto=format&fit=crop');"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <div class="slide-head">
+                <div>
+                  <h5 class="fw-bold mb-0">Catalog</h5>
+                  <div class="text-secondary small">Top picks across all platforms</div>
+                </div>
+                <a class="btn btn-primary btn-sm" href="catalog.html">Open Catalog</a>
               </div>
-              <a class="btn btn-primary btn-sm" href="catalog.html">Open Catalog</a>
+              <div id="portalCatalog" class="mini-grid"></div>
             </div>
-            <div id="portalCatalog" class="mini-grid"><!-- filled by home.js --></div>
+          </div>
+
+          <!-- Slide 2: Watchlist preview -->
+          <div class="carousel-item">
+            <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?q=80&w=1600&auto=format&fit=crop');"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <div class="slide-head">
+                <div>
+                  <h5 class="fw-bold mb-0">Your Watchlist</h5>
+                  <div class="text-secondary small">Quick look at saved titles</div>
+                </div>
+                <a class="btn btn-outline-light btn-sm" href="watchlist.html">Open Watchlist</a>
+              </div>
+              <div id="portalWatchlist" class="mini-grid"></div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Admin preview -->
+          <div class="carousel-item">
+            <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1600&auto=format&fit=crop');"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <div class="slide-head">
+                <div>
+                  <h5 class="fw-bold mb-0">Admin</h5>
+                  <div class="text-secondary small">Stats & latest entries</div>
+                </div>
+                <a class="btn btn-outline-light btn-sm" href="admin.html">Open Admin</a>
+              </div>
+              <div class="mini-grid" id="portalAdmin"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Slide 2: Watchlist preview -->
-        <div class="carousel-item">
-          <div class="slide-bg"></div>
-          <div class="slide-overlay"></div>
-          <div class="slide-content">
-            <div class="slide-head">
-              <div>
-                <h5 class="fw-bold mb-0">Your Watchlist</h5>
-                <div class="text-secondary small">Quick look at saved titles</div>
-              </div>
-              <a class="btn btn-outline-light btn-sm" href="watchlist.html">Open Watchlist</a>
-            </div>
-            <div id="portalWatchlist" class="mini-grid"><!-- filled by home.js --></div>
-          </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span>
+        </button>
+
+        <div class="carousel-indicators m-0">
+          <button type="button" data-bs-target="#hero" data-bs-slide-to="0" class="active" aria-current="true"></button>
+          <button type="button" data-bs-target="#hero" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#hero" data-bs-slide-to="2"></button>
         </div>
-
-        <!-- Slide 3: Admin preview -->
-        <div class="carousel-item">
-          <div class="slide-bg"></div>
-          <div class="slide-overlay"></div>
-          <div class="slide-content">
-            <div class="slide-head">
-              <div>
-                <h5 class="fw-bold mb-0">Admin</h5>
-                <div class="text-secondary small">Stats & latest entries</div>
-              </div>
-              <a class="btn btn-outline-light btn-sm" href="admin.html">Open Admin</a>
-            </div>
-            <div class="mini-grid" id="portalAdmin"><!-- filled by home.js --></div>
-          </div>
-        </div>
-      </div>
-
-      <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span>
-      </button>
-
-      <div class="carousel-indicators m-0">
-        <button type="button" data-bs-target="#hero" data-bs-slide-to="0" class="active" aria-current="true"></button>
-        <button type="button" data-bs-target="#hero" data-bs-slide-to="1"></button>
-        <button type="button" data-bs-target="#hero" data-bs-slide-to="2"></button>
       </div>
     </div>
-  </div>
-</header>
+  </header>
 
-        <!-- CONTENT-ONLY SLIDE (no image) -->
-        <div class="carousel-item">
-          <div class="slide-content rounded-0">
-            <div>
-              <h5 class="fw-bold">Watch Anywhere</h5>
-              <p class="text-secondary mb-3">See where each title is available to stream.</p>
-              <a class="btn btn-outline-light btn-sm" href="catalog.html">Open Catalog</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Controls & indicators -->
-      <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-
-      <div class="carousel-indicators m-0">
-        <button type="button" data-bs-target="#hero" data-bs-slide-to="0" class="active" aria-current="true"></button>
-        <button type="button" data-bs-target="#hero" data-bs-slide-to="1"></button>
-        <button type="button" data-bs-target="#hero" data-bs-slide-to="2"></button>
-      </div>
-    </div>
-  </div>
-</header>
-
-  <!-- Footer injected by ui.js -->
+  <!-- Footer injected by shell.js -->
   <div id="app-footer"></div>
 
-  <!-- Toast (ui.js uses it) -->
-  <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
-    <div id="liveToast" class="toast align-items-center text-bg-dark border-0">
-      <div class="d-flex">
-        <div class="toast-body">Done</div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-      </div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/home.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>

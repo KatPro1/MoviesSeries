@@ -1,5 +1,6 @@
+// assets/js/core/youtube.js
 export function normalizeTrailer(url){
-  try{
+  try {
     const u = new URL(url);
     let id = '';
     if (u.hostname.includes('youtu.be')) id = u.pathname.slice(1);
@@ -7,5 +8,7 @@ export function normalizeTrailer(url){
     else if (u.pathname.startsWith('/embed/')) id = u.pathname.split('/').pop();
     if (!id) return null;
     return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`;
-  }catch{ return null; }
+  } catch {
+    return null;
+  }
 }

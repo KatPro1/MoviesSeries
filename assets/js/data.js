@@ -1,7 +1,7 @@
 // Demo dataset for StreamScout (20 entries)
 // Posters: Unsplash stock images, Trailers: placeholder YouTube
 
-window.DATA = [
+export const DATA = [
   {
     id: 1, type: 'movie', title: 'Nebula Run', year: 2024, duration: '2h 11m',
     rating: 8.4, genre: 'Sci-Fi',
