@@ -59,11 +59,16 @@ function toggleWatch(id){
   toast(WATCHLIST.has(id) ? 'Saved to Watchlist' : 'Removed from Watchlist');
 }
 
-
 // Inject Navbar/Footer (keeps pages DRY)
 function injectShell(){
   const nav = document.getElementById('app-navbar');
   const foot = document.getElementById('app-footer');
+
+  // figure out the current file (works locally and on GitHub Pages)
+  const path = location.pathname.toLowerCase();
+  const file = path.split('/').pop() || 'index.html';
+  const showSearch = (file === 'catalog.html' || file === 'watchlist.html');
+
   if (nav) nav.innerHTML = `
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#0b0d12">
       <div class="container">
@@ -71,20 +76,26 @@ function injectShell(){
           <i class="bi bi-play-btn-fill me-1 text-primary"></i>
           <span class="brand-gradient">StreamScout</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
         <div id="nav" class="collapse navbar-collapse">
           <ul class="navbar-nav me-auto">
             <li class="nav-item"><a class="nav-link" href="catalog.html">Catalog</a></li>
             <li class="nav-item"><a class="nav-link" href="watchlist.html">Watchlist</a></li>
             <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
           </ul>
-          <form class="d-flex" role="search" onsubmit="event.preventDefault(); if (window.onNavSearch) onNavSearch();">
-            <input id="navSearch" class="form-control form-control-sm me-2" type="search" placeholder="Search movies, series, people…" aria-label="Search">
-            <button class="btn btn-outline-light btn-sm" type="submit">Search</button>
-          </form>
+          ${showSearch ? `
+            <form class="d-flex" role="search"
+                  onsubmit="event.preventDefault(); if (window.onNavSearch) onNavSearch();">
+              <input id="navSearch" class="form-control form-control-sm me-2"
+                     type="search" placeholder="Search movies, series…" aria-label="Search">
+              <button class="btn btn-outline-light btn-sm" type="submit">Search</button>
+            </form>` : ``}
         </div>
       </div>
     </nav>`;
+
   if (foot) foot.innerHTML = `
     <footer class="footer py-4 mt-4">
       <div class="container small text-secondary d-flex flex-column flex-md-row justify-content-between gap-2">
@@ -102,6 +113,7 @@ function injectShell(){
     </div>`;
 }
 document.addEventListener('DOMContentLoaded', injectShell);
+
 
 // Detail page helper
 function getItemById(id){ return window.DATA.find(x => x.id === Number(id)); }
